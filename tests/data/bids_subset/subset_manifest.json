@@ -1,0 +1,32 @@
+{
+    "source_root": "data/input/ieeg_ieds_bids_BIPOLAR",
+    "subjects": {
+        "sub-01": {
+            "source_file": "sub-01_task-sleep_desc-bipolar_ieeg.edf",
+            "window_start_s": 118.0,
+            "window_s": 60.0,
+            "n_annotations": 27,
+            "n_annotations_source": 61,
+            "n_channels": 11,
+            "sfreq": 1000.0
+        },
+        "sub-05": {
+            "source_file": "sub-05_task-sleep_desc-bipolar_ieeg.edf",
+            "window_start_s": 85.0,
+            "window_s": 60.0,
+            "n_annotations": 26,
+            "n_annotations_source": 50,
+            "n_channels": 11,
+            "sfreq": 1000.0
+        },
+        "sub-17": {
+            "source_file": "sub-17_task-sleep_desc-bipolar_ieeg.edf",
+            "window_start_s": 108.0,
+            "window_s": 60.0,
+            "n_annotations": 3,
+            "n_annotations_source": 3,
+            "n_channels": 63,
+            "sfreq": 1000.0
+        }
+    }
+}

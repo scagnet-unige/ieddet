@@ -1,0 +1,64 @@
+# Leave-one-subject-out training of the CNN of pretrained/cnn (run CNN_LOSO, docs/TRAINING.md).
+# One unit, band 1-100 Hz: CWT with 4 voices per octave (27 rows), channel_minmax, bce, 0.5 s
+# windows, overlap 0.6, deterministic training. One fold per subject; 4 inner validation subjects
+# per fold, one per stratum of positive window counts, drive the early stopping and the
+# learning-rate schedule and are the reference of the calibration of the fold model
+# (ieddet-calibrate cnn). split.seed fixes the window set. The final stage trains the deployment
+# model in mode inner_val. Relative paths are resolved against the working directory.
+#
+#   ieddet-train cnn --config configs/train_cnn.yaml --stage all
+#   ieddet-train cnn --config configs/train_cnn.yaml --stage final
+
+paths:
+  bids_root: data/input/ieeg_ieds_bids_BIPOLAR
+  work_dir: data/running/cnn_bench_loso
+  cache_root: data/running/cnn_bench/cache
+split:
+  scheme: loso
+  test_subjects: []
+  seed: 42
+  inner_val:
+    n_subjects: 4
+    stratify: event_count
+  inner_seed: 0
+grid:
+  bands:
+  - fmin: 1.0
+    fmax: 100.0
+  tf_modes:
+  - cwt_nv4
+  norm_modes:
+  - channel_minmax
+  losses:
+  - bce
+tf_params:
+  cwt_nv4:
+    base: cwt
+    nv: 4
+loss_params:
+  bce: {}
+windows:
+  window_s: 0.5
+  jitter_s: 0.1
+  neg_pos_ratio: 1.0
+  safe_margin_s: 1.0
+  negative_exclusion: channel
+  apply_notch: true
+training:
+  epochs: 30
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stop_patience: 5
+  lr_patience: 2
+  device: auto
+  deterministic: true
+inference:
+  overlap: 0.6
+  batch_cpu: 64
+  batch_gpu: 512
+  # float32 keeps the ranking of the confident windows (float16 holds 21 levels above 0.99), where the
+  # strict operating points of the calibrated scores lie
+  prob_dtype: float32
+final:
+  mode: inner_val

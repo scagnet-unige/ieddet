@@ -1,0 +1,35 @@
+bids_root: data/input/mini
+work_dir: data/running/cnn_bench_smoke
+test_subjects:
+- sub-04
+n_folds: 2
+seed: 42
+bands:
+- fmin: 1.0
+  fmax: 100.0
+tf_modes:
+- cwt
+norm_modes:
+- subject_zscore
+losses:
+- bce
+tf_params:
+  cwt: {}
+loss_params:
+  bce: {}
+window_s: 0.5
+jitter_s: 0.1
+neg_pos_ratio: 1.0
+safe_margin_s: 1.0
+negative_exclusion: channel
+apply_notch: true
+epochs: 2
+batch_size: 64
+learning_rate: 0.001
+weight_decay: 0.0001
+early_stop_patience: 5
+lr_patience: 2
+device: cpu
+overlap: 0.5
+infer_batch_cpu: 64
+infer_batch_gpu: 512

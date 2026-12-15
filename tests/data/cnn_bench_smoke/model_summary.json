@@ -1,0 +1,87 @@
+{
+  "unit": "1-100Hz/cwt/subject_zscore/bce",
+  "band": "1-100Hz",
+  "tf_mode": "cwt",
+  "tf_params": {},
+  "norm_mode": "subject_zscore",
+  "loss": "bce",
+  "loss_params": {},
+  "run_dir": "data/running/cnn_bench_smoke/runs/1-100Hz/cwt/subject_zscore/bce",
+  "models": [
+    "data/running/cnn_bench_smoke/runs/1-100Hz/cwt/subject_zscore/bce/fold_1/model.pth",
+    "data/running/cnn_bench_smoke/runs/1-100Hz/cwt/subject_zscore/bce/fold_2/model.pth"
+  ],
+  "cv": {
+    "n_folds_completed": 2,
+    "folds": [
+      {
+        "unit": "1-100Hz/cwt/subject_zscore/bce",
+        "band": "1-100Hz",
+        "tf_mode": "cwt",
+        "norm_mode": "subject_zscore",
+        "loss": "bce",
+        "fold": 1,
+        "best_epoch": 2,
+        "val_loss": 2.5006370544433594,
+        "val_pr_auc": 0.8027168928255992,
+        "val_roc_auc": 0.8455812854442344,
+        "val_acc": 0.7065217391304348,
+        "epochs_run": 2,
+        "mean_epoch_time_s": 31.275076866149902,
+        "train_time_s": 62.698694467544556,
+        "n_train_windows": 280,
+        "n_val_windows": 184,
+        "train_subjects": [
+          "sub-23"
+        ],
+        "val_subjects": [
+          "sub-03",
+          "sub-09"
+        ],
+        "device": "cpu"
+      },
+      {
+        "unit": "1-100Hz/cwt/subject_zscore/bce",
+        "band": "1-100Hz",
+        "tf_mode": "cwt",
+        "norm_mode": "subject_zscore",
+        "loss": "bce",
+        "fold": 2,
+        "best_epoch": 1,
+        "val_loss": 0.2809618413448334,
+        "val_pr_auc": 0.9459350754658403,
+        "val_roc_auc": 0.9473979591836734,
+        "val_acc": 0.85,
+        "epochs_run": 2,
+        "mean_epoch_time_s": 25.667516708374023,
+        "train_time_s": 51.39867401123047,
+        "n_train_windows": 184,
+        "n_val_windows": 280,
+        "train_subjects": [
+          "sub-03",
+          "sub-09"
+        ],
+        "val_subjects": [
+          "sub-23"
+        ],
+        "device": "cpu"
+      }
+    ],
+    "val_pr_auc_mean": 0.8743259841457198,
+    "val_pr_auc_std": 0.10127054813412796,
+    "val_roc_auc_mean": 0.8964896223139539,
+    "val_roc_auc_std": 0.07199526043901562,
+    "best_epoch_mean": 1.5,
+    "best_epoch_std": 0.7071067811865476,
+    "mean_epoch_time_s_mean": 28.471296787261963,
+    "mean_epoch_time_s_std": 3.9651438134748305
+  },
+  "val_probs": [
+    "data/running/cnn_bench_smoke/runs/1-100Hz/cwt/subject_zscore/bce/fold_1/val_probs.parquet",
+    "data/running/cnn_bench_smoke/runs/1-100Hz/cwt/subject_zscore/bce/fold_2/val_probs.parquet"
+  ],
+  "test_probs": [
+    "data/running/cnn_bench_smoke/runs/1-100Hz/cwt/subject_zscore/bce/fold_1/test_probs.parquet",
+    "data/running/cnn_bench_smoke/runs/1-100Hz/cwt/subject_zscore/bce/fold_2/test_probs.parquet"
+  ]
+}

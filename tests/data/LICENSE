@@ -1,0 +1,18 @@
+The test data in this folder (bids_subset: three subjects cut from the annotated dataset; golden:
+reference outputs computed on them; cnn_bench_smoke: a small CNN run on them) are licensed under
+the Creative Commons Attribution-NonCommercial 4.0 International licence (CC BY-NC 4.0):
+https://creativecommons.org/licenses/by-nc/4.0/
+
+They were derived from the annotated intracranial EEG dataset of Falach et al. (2024):
+
+  Dataset: Annotated interictal epileptiform discharges in intracranial EEG (iEEG) sleep data,
+  figshare, version 3, https://doi.org/10.6084/m9.figshare.26131978.v3
+  Article: Annotated interictal discharges in intracranial EEG sleep data and related machine
+  learning detection scheme, Scientific Data 11, 1354 (2024),
+  https://doi.org/10.1038/s41597-024-04187-y
+
+and are distributed under the terms that apply to that dataset. When you use them, cite that
+dataset.
+
+The scripts make_subset.py and make_golden.py that build them are code, under the MIT licence of
+the repository (LICENSE in the repository folder).

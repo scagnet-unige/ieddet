@@ -1,0 +1,2 @@
+band,tf_mode,n_recordings,cache_time_s,n_freqs,fs,mean_epoch_time_s
+1-100Hz,cwt,4,40.002970457077026,206,250.0,28.471296787261963

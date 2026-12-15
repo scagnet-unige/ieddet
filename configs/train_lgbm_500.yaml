@@ -1,0 +1,43 @@
+# LightGBM of pretrained/lgbm_500 (run LGBM_LOSO_500Hz) on the leave-one-subject-out folds of the
+# CNN (cv_scheme loso25_inner4): ieddet-train lgbm --config configs/train_lgbm_500.yaml --stage all.
+# The model of the recordings sampled at 500-999 Hz, which the 1 kHz model refuses. It is
+# LGBM_LOSO (train_lgbm.yaml) at 500 Hz with the
+# feature list lgbm_features_500hz: at 500 Hz a 0.25 s window has 125 samples, the db4
+# decomposition reaches level 4 and the TKEO band 5 (250-500 Hz) does not exist; the other bands
+# keep their nominal frequencies. Folds, reference outputs and the final stage as in
+# train_lgbm.yaml.
+# Relative paths are resolved against the directory the CLI is launched from (repository root).
+
+paths:
+  # Root of the annotated BIDS dataset (training and classification)
+  bids_root: data/input/ieeg_ieds_bids_BIPOLAR
+  # Everything produced by the run (outputs, fold checkpoints, references, results, logs)
+  work_dir: data/running/lgbm_bench_inner500
+
+loso:
+  # Every subject is held out once
+  subjects: null
+  # Scored mode for the held-out and the reference outputs; required by the calibration. Keep true
+  scored: true
+  # One variant, hence one process
+  n_workers: 1
+  # Folds with inner calibration subjects and the deployment split, those of LGBM_LOSO
+  folds: configs/folds_loso_inner4.json
+
+# One variant named by the prefix alone (empty grid)
+name_prefix: LGBM_LOSO_500Hz
+
+# The parameters of LGBM_LOSO except the rate and the feature list.
+base_params:
+  # Resampling to 500 Hz (the annotated recordings at 1 kHz are downsampled), band-pass
+  # 0.1-500 Hz requested (capped at 0.9 Nyquist, 225 Hz), the 12 features of lgbm_features_500hz
+  target_fs: 500.0
+  band_low: 0.1
+  band_hi: 500.0
+  feat_list_key: lgbm_features_500hz
+  prob_threshold: 0.8
+  negative_channels: annotated
+  neg_pos_ratio: 1.0
+  random_state: 30
+
+grid: {}

@@ -1,0 +1,340 @@
+detector: Ensemble
+name: ENSEMBLE_500
+fusion: min
+merge_s: 0.25
+score_name: neg_log10_rate
+z0: -1.7975927326111854
+members:
+- name: Envelope
+  package: ../envelope
+  ensemble_transform:
+    channel_minutes: 2112.0383666666667
+    floor: 2.0
+    n_scores: 132524
+    floor_z: -1.7975927326111854
+- name: LGBM_500
+  package: ../lgbm_500
+  ensemble_transform:
+    channel_minutes: 2112.0383666666667
+    floor: -1.98
+    n_scores: 252472
+    floor_z: -2.077511417197139
+  deployment_transform:
+    channel_minutes: 283.91541666666666
+    floor: 0.05
+    n_scores: 36859
+    floor_z: -2.1133545730053767
+  z0: -1.9601478330302544
+- name: CNN
+  package: ../cnn
+  ensemble_transform:
+    channel_minutes: 2112.0383666666667
+    floor: -2.1
+    n_scores: 306252
+    floor_z: -2.161377130373161
+  deployment_transform:
+    channel_minutes: 283.91541666666666
+    floor: 0.01
+    n_scores: 41757
+    floor_z: -2.1675403141096705
+  z0: -2.0815748460966823
+default_operating_point: channel_ppv_sens20
+operating_points:
+  channel_f1:
+    view: channel
+    level: channel
+    rule: f1
+    metric: f1
+    constraint: null
+    limit: null
+    bound: upper
+    threshold: -0.78
+    feasible: true
+    n_calibration_subjects: 25
+    nested_f1: 0.5389331698344574
+    nested_sensitivity: 0.5120885522866298
+    nested_ppv: 0.568747978000647
+    nested_fp_per_min: 0.6311438376490351
+    nested_fp_per_rec_min: 17.375718964365436
+    nested_epoch_kappa: 0.5595737781150327
+  channel_ppv_sens40:
+    view: channel
+    level: channel
+    rule: ppv_sens40
+    metric: ppv
+    constraint: sensitivity
+    limit: 0.4
+    bound: lower
+    threshold: -0.6
+    feasible: true
+    n_calibration_subjects: 25
+    nested_f1: 0.5004461895413171
+    nested_sensitivity: 0.4083891639965045
+    nested_ppv: 0.6460829493087558
+    nested_fp_per_min: 0.3636297579253256
+    nested_fp_per_rec_min: 10.010916852687664
+    nested_epoch_kappa: 0.5202842489413423
+  channel_sens_fpch7:
+    view: channel
+    level: channel
+    rule: sens_fpch7
+    metric: sensitivity
+    constraint: fp_per_min
+    limit: 7.0
+    bound: upper
+    threshold: -1.6
+    feasible: true
+    n_calibration_subjects: 25
+    nested_f1: 0.2630648330058939
+    nested_sensitivity: 0.7800757355083018
+    nested_ppv: 0.1582087788739883
+    nested_fp_per_min: 6.746563047757766
+    nested_fp_per_rec_min: 185.73639874211787
+    nested_epoch_kappa: 0.2692712451957353
+  channel_ppv_sens10:
+    view: channel
+    level: channel
+    rule: ppv_sens10
+    metric: ppv
+    constraint: sensitivity
+    limit: 0.1
+    bound: lower
+    threshold: -0.2
+    feasible: true
+    n_calibration_subjects: 25
+    nested_f1: 0.251523275651962
+    nested_sensitivity: 0.1503058549373725
+    nested_ppv: 0.7701492537313432
+    nested_fp_per_min: 0.0729153420839845
+    nested_fp_per_rec_min: 2.007397389731641
+    nested_epoch_kappa: 0.2650229590253224
+  channel_ppv_sens20:
+    view: channel
+    level: channel
+    rule: ppv_sens20
+    metric: ppv
+    constraint: sensitivity
+    limit: 0.2
+    bound: lower
+    threshold: -0.3
+    feasible: true
+    n_calibration_subjects: 25
+    nested_f1: 0.3291600273161848
+    nested_sensitivity: 0.2106029711622487
+    nested_ppv: 0.753125
+    nested_fp_per_min: 0.1122138706097684
+    nested_fp_per_rec_min: 3.089306372509084
+    nested_epoch_kappa: 0.3459170732503581
+  channel_sens_ppv80:
+    view: channel
+    level: channel
+    rule: sens_ppv80
+    metric: sensitivity
+    constraint: ppv
+    limit: 0.8
+    bound: lower
+    threshold: -0.2
+    feasible: false
+    n_calibration_subjects: 25
+    nested_f1: 0.2524271844660194
+    nested_sensitivity: 0.1514710166035537
+    nested_ppv: 0.7569141193595342
+    nested_fp_per_min: 0.0790705332988663
+    nested_fp_per_rec_min: 2.176853013540156
+    nested_epoch_kappa: 0.2658275116707781
+  channel_sens_ppv90:
+    view: channel
+    level: channel
+    rule: sens_ppv90
+    metric: sensitivity
+    constraint: ppv
+    limit: 0.9
+    bound: lower
+    threshold: -0.2
+    feasible: false
+    n_calibration_subjects: 25
+    nested_f1: 0.251523275651962
+    nested_sensitivity: 0.1503058549373725
+    nested_ppv: 0.7701492537313432
+    nested_fp_per_min: 0.0729153420839845
+    nested_fp_per_rec_min: 2.007397389731641
+    nested_epoch_kappa: 0.2650229590253224
+  onset_k1_f1:
+    view: onset_k1
+    level: onset
+    rule: f1
+    metric: f1
+    constraint: null
+    limit: null
+    bound: upper
+    threshold: -0.5
+    feasible: true
+    n_calibration_subjects: 25
+    nested_f1: 0.5996275605214153
+    nested_sensitivity: 0.5669014084507042
+    nested_ppv: 0.6363636363636364
+    nested_fp_per_min: 3.5976732439346293
+    nested_fp_per_rec_min: 3.5976732439346293
+    nested_epoch_kappa: 0.6387617654837778
+    min_channels: 1
+    merge_s: 0.1
+  onset_k1_ppv_sens40:
+    view: onset_k1
+    level: onset
+    rule: ppv_sens40
+    metric: ppv
+    constraint: sensitivity
+    limit: 0.4
+    bound: lower
+    threshold: -0.28
+    feasible: true
+    n_calibration_subjects: 25
+    nested_f1: 0.5359576078728236
+    nested_sensitivity: 0.4154929577464789
+    nested_ppv: 0.7547974413646056
+    nested_fp_per_min: 1.4990305183060957
+    nested_fp_per_rec_min: 1.4990305183060957
+    nested_epoch_kappa: 0.5721818422356144
+    min_channels: 1
+    merge_s: 0.1
+  onset_k1_sens_fp10:
+    view: onset_k1
+    level: onset
+    rule: sens_fp10
+    metric: sensitivity
+    constraint: fp_per_min
+    limit: 10.0
+    bound: upper
+    threshold: -0.82
+    feasible: true
+    n_calibration_subjects: 25
+    nested_f1: 0.5522788203753352
+    nested_sensitivity: 0.7253521126760564
+    nested_ppv: 0.4458874458874459
+    nested_fp_per_min: 10.010916852687664
+    nested_fp_per_rec_min: 10.010916852687664
+    nested_epoch_kappa: 0.6030027278915707
+    min_channels: 1
+    merge_s: 0.1
+  onset_k1_ppv_sens10:
+    view: onset_k1
+    level: onset
+    rule: ppv_sens10
+    metric: ppv
+    constraint: sensitivity
+    limit: 0.1
+    bound: lower
+    threshold: -0.14
+    feasible: true
+    n_calibration_subjects: 25
+    nested_f1: 0.4435075885328836
+    nested_sensitivity: 0.3086854460093897
+    nested_ppv: 0.7874251497005988
+    nested_fp_per_min: 0.925488406954198
+    nested_fp_per_rec_min: 0.925488406954198
+    nested_epoch_kappa: 0.4751053924699725
+    min_channels: 1
+    merge_s: 0.1
+  onset_k1_ppv_sens20:
+    view: onset_k1
+    level: onset
+    rule: ppv_sens20
+    metric: ppv
+    constraint: sensitivity
+    limit: 0.2
+    bound: lower
+    threshold: -0.14
+    feasible: true
+    n_calibration_subjects: 25
+    nested_f1: 0.4435075885328836
+    nested_sensitivity: 0.3086854460093897
+    nested_ppv: 0.7874251497005988
+    nested_fp_per_min: 0.925488406954198
+    nested_fp_per_rec_min: 0.925488406954198
+    nested_epoch_kappa: 0.4751053924699725
+    min_channels: 1
+    merge_s: 0.1
+  onset_k1_sens_ppv80:
+    view: onset_k1
+    level: onset
+    rule: sens_ppv80
+    metric: sensitivity
+    constraint: ppv
+    limit: 0.8
+    bound: lower
+    threshold: -0.14
+    feasible: false
+    n_calibration_subjects: 25
+    nested_f1: 0.4433333333333333
+    nested_sensitivity: 0.312206572769953
+    nested_ppv: 0.764367816091954
+    nested_fp_per_min: 1.0688739347921723
+    nested_fp_per_rec_min: 1.0688739347921723
+    nested_epoch_kappa: 0.4748292325983695
+    min_channels: 1
+    merge_s: 0.1
+  onset_k1_sens_ppv90:
+    view: onset_k1
+    level: onset
+    rule: sens_ppv90
+    metric: sensitivity
+    constraint: ppv
+    limit: 0.9
+    bound: lower
+    threshold: -0.14
+    feasible: false
+    n_calibration_subjects: 25
+    nested_f1: 0.4419604471195185
+    nested_sensitivity: 0.3016431924882629
+    nested_ppv: 0.8263665594855305
+    nested_fp_per_min: 0.7038925912046013
+    nested_fp_per_rec_min: 0.7038925912046013
+    nested_epoch_kappa: 0.4752062697017111
+    min_channels: 1
+    merge_s: 0.1
+transforms_file: transforms.npz
+provenance:
+  evaluated_ensemble: ENS_min_Env_LGBM500_CNN
+  source: evaluation/02_high_certainty_ensemble.ipynb
+  operating_file: data/output/evaluation/ensemble/operating.csv
+  selection_file: data/output/evaluation/selection.json
+  selection_date: '2026-10-29'
+  members:
+    Envelope:
+      evaluated_run: data/output/detections/Envelope
+      package: pretrained/envelope
+    LGBM_500:
+      evaluated_run: data/output/detections/LGBM_LOSO_500Hz_z
+      package: pretrained/lgbm_500
+    CNN:
+      evaluated_run: data/output/detections/CNN_LOSO_z
+      package: pretrained/cnn
+  fitting_subjects:
+  - sub-01
+  - sub-02
+  - sub-03
+  - sub-04
+  - sub-05
+  - sub-06
+  - sub-07
+  - sub-08
+  - sub-09
+  - sub-10
+  - sub-11
+  - sub-12
+  - sub-13
+  - sub-14
+  - sub-15
+  - sub-16
+  - sub-17
+  - sub-18
+  - sub-19
+  - sub-20
+  - sub-21
+  - sub-22
+  - sub-23
+  - sub-24
+  - sub-25
+  fitting_channel_minutes: 2112.0383666666667
+  note: ensemble transforms fitted once on all subjects of the evaluated member runs
+    and held fixed; the evaluation fitted them on the other subjects of every subject

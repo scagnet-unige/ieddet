@@ -1,0 +1,41 @@
+# The 14 features of Falach et al. (2024). The six TKEO bands (0 = approximation, 1-5 = details
+# from the coarsest) need the db4 decomposition at level 5, i.e. windows of 250 samples (0.25 s at
+# 1 kHz); band 5 (250-500 Hz) does not exist at lower rates.
+lgbm_features_falach:
+  - "teager_kaiser_energy_1_std"
+  - "teager_kaiser_energy_2_std"
+  - 'chan_ptp'
+  - 'ptp_amp'
+  - 'hjorth_mobility'
+  - 'hjorth_complexity'
+  - 'teager_kaiser_energy_3_std'
+  - 'chan_kurt'
+  - 'teager_kaiser_energy_5_mean'
+  - 'teager_kaiser_energy_0_std' 
+  - 'kurtosis'
+  - 'teager_kaiser_energy_1_mean'
+  - 'teager_kaiser_energy_5_std'
+  - 'samp_entropy'
+
+# Features of the 500 Hz model (recordings sampled at 500-999 Hz): lgbm_features_falach without
+# the TKEO band 5, absent at level 4 (windows of 125 samples); the other bands keep their nominal
+# frequencies.
+lgbm_features_500hz:
+  - "teager_kaiser_energy_0_std"
+  - "teager_kaiser_energy_1_mean"
+  - "teager_kaiser_energy_1_std"
+  - "teager_kaiser_energy_2_std"
+  - "teager_kaiser_energy_3_std"
+  - "chan_ptp"
+  - "ptp_amp"
+  - "hjorth_mobility"
+  - "hjorth_complexity"
+  - "chan_kurt"
+  - "kurtosis"
+  - "samp_entropy"
+
+lgbm_metadata:
+  - 'subj_id'
+  - 'chan_name'
+  - 'epoch_id'
+  - 'onset_sec'

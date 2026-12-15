@@ -1,0 +1,16 @@
+# Text files are stored with LF in the repository whatever the Git of the machine says; a Windows
+# checkout with core.autocrlf on turns them to CRLF in the working tree, which Python, the notebooks
+# and the editors accept
+* text=auto
+
+# Shell scripts run under bash on the server, which refuses CRLF line endings: LF in every checkout,
+# whatever core.autocrlf says (heavy_runs/bundle.sh code refuses CRLF scripts)
+*.sh text eol=lf
+
+# Files of the pretrained packages are stored byte for byte (no line-ending conversion): their SHA-256
+# are frozen in pretrained/MANIFEST.json, which every checkout must match
+pretrained/*/** -text
+
+# Test data are stored byte for byte: the golden outputs are compared byte for byte with fresh outputs, and
+# LightGBM refuses a booster with CRLF line endings, which a Windows checkout with core.autocrlf would write
+tests/data/** -text

@@ -1,0 +1,123 @@
+{
+    "created": "2026-10-28",
+    "subset": "tests/data/bids_subset",
+    "models": {
+        "Env_golden": {
+            "params": {
+                "detector": "EnvelopeDetector",
+                "model_name": "Env_golden",
+                "target_fs": 250.0,
+                "prob_threshold": 3.65,
+                "window_s": 0.5,
+                "nms_min_distance_s": 0.25,
+                "peak_search_s": 0.1,
+                "apply_notch": true,
+                "device": "auto",
+                "max_file_size_gb": 10.0,
+                "score_floor": 2.0,
+                "epoch_s": 0.25,
+                "context_s": 180.0,
+                "block_pad_s": 30.0,
+                "max_memory_gb": null,
+                "n_jobs": 1,
+                "band_low": 10.0,
+                "band_hi": 60.0,
+                "win_s": 5.0,
+                "overlap_pct": 0.8,
+                "merge_ms": 120.0,
+                "notch_hz": 50.0,
+                "k_val": 3.65,
+                "scoring": {
+                    "score_name": "envelope_ratio",
+                    "score_kind": "peak",
+                    "threshold": 3.65,
+                    "score_floor": 2.0,
+                    "event_merge_s": 0.12,
+                    "nms_min_distance_s": null,
+                    "peak_search_s": 0.1,
+                    "event_time_rule": "aligned_peak_v1",
+                    "epoch_s": 0.25
+                }
+            },
+            "files": [
+                "sub-01_task-sleep_desc-bipolar_detections.json",
+                "sub-01_task-sleep_desc-bipolar_epochs.npz",
+                "sub-01_task-sleep_desc-bipolar_scores.parquet",
+                "sub-05_task-sleep_desc-bipolar_detections.json",
+                "sub-05_task-sleep_desc-bipolar_epochs.npz",
+                "sub-05_task-sleep_desc-bipolar_scores.parquet",
+                "sub-17_task-sleep_desc-bipolar_detections.json",
+                "sub-17_task-sleep_desc-bipolar_epochs.npz",
+                "sub-17_task-sleep_desc-bipolar_scores.parquet"
+            ]
+        },
+        "LGBM_golden": {
+            "params": {
+                "detector": "LGBMDetector",
+                "model_name": "LGBM_golden",
+                "target_fs": 1000.0,
+                "prob_threshold": 0.8,
+                "window_s": 0.25,
+                "nms_min_distance_s": 0.25,
+                "peak_search_s": 0.1,
+                "apply_notch": true,
+                "device": "auto",
+                "max_file_size_gb": 10.0,
+                "score_floor": 0.05,
+                "epoch_s": 0.25,
+                "context_s": 180.0,
+                "block_pad_s": 30.0,
+                "max_memory_gb": null,
+                "n_jobs": 1,
+                "neg_pos_ratio": 1.0,
+                "feat_list_key": "lgbm_features_falach",
+                "band_low": 0.1,
+                "band_hi": 500.0,
+                "notch_hz": 50.0,
+                "overlap": 0.8,
+                "jitter_s": 0.0,
+                "random_state": 30,
+                "negative_channels": "annotated",
+                "channel_mask": null,
+                "target_features": [
+                    "teager_kaiser_energy_1_std",
+                    "teager_kaiser_energy_2_std",
+                    "chan_ptp",
+                    "ptp_amp",
+                    "hjorth_mobility",
+                    "hjorth_complexity",
+                    "teager_kaiser_energy_3_std",
+                    "chan_kurt",
+                    "teager_kaiser_energy_5_mean",
+                    "teager_kaiser_energy_0_std",
+                    "kurtosis",
+                    "teager_kaiser_energy_1_mean",
+                    "teager_kaiser_energy_5_std",
+                    "samp_entropy"
+                ],
+                "scoring": {
+                    "score_name": "probability",
+                    "score_kind": "window",
+                    "threshold": 0.8,
+                    "score_floor": 0.05,
+                    "event_merge_s": null,
+                    "nms_min_distance_s": 0.25,
+                    "peak_search_s": 0.1,
+                    "event_time_rule": "aligned_peak_v1",
+                    "epoch_s": 0.25
+                }
+            },
+            "files": [
+                "sub-01_task-sleep_desc-bipolar_detections.json",
+                "sub-01_task-sleep_desc-bipolar_epochs.npz",
+                "sub-01_task-sleep_desc-bipolar_scores.parquet",
+                "sub-05_task-sleep_desc-bipolar_detections.json",
+                "sub-05_task-sleep_desc-bipolar_epochs.npz",
+                "sub-05_task-sleep_desc-bipolar_scores.parquet",
+                "sub-17_task-sleep_desc-bipolar_detections.json",
+                "sub-17_task-sleep_desc-bipolar_epochs.npz",
+                "sub-17_task-sleep_desc-bipolar_scores.parquet"
+            ]
+        }
+    }
+}

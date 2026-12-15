@@ -1,0 +1,20 @@
+The pretrained packages in this folder (model weights, calibration scores, rate transforms and
+operating points), and the release assets model.pth and ieddet-outputs-v1.zip, are licensed under
+the Creative Commons Attribution-NonCommercial 4.0 International licence (CC BY-NC 4.0):
+https://creativecommons.org/licenses/by-nc/4.0/
+
+They were derived from the annotated intracranial EEG dataset of Falach et al. (2024):
+
+  Dataset: Annotated interictal epileptiform discharges in intracranial EEG (iEEG) sleep data,
+  figshare, version 3, https://doi.org/10.6084/m9.figshare.26131978.v3
+  Article: Annotated interictal discharges in intracranial EEG sleep data and related machine
+  learning detection scheme, Scientific Data 11, 1354 (2024),
+  https://doi.org/10.1038/s41597-024-04187-y
+
+and are distributed under the terms that apply to that dataset. When you use them, cite that
+dataset and this repository (CITATION.cff).
+
+Copyright (c) 2026 Martino Scagnet
+
+The code of the repository is licensed separately under the MIT licence (LICENSE in the
+repository folder).

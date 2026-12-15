@@ -1,0 +1,44 @@
+# LightGBM of pretrained/lgbm (run LGBM_LOSO) on the leave-one-subject-out folds of the CNN
+# (cv_scheme loso25_inner4): ieddet-train lgbm --config configs/train_lgbm.yaml --stage all.
+# Relative paths are resolved against the directory the command is launched from (repository root).
+# Every fold trains on the 20 training subjects of its fold in the fold file and classifies its
+# held-out subject and, into loso/LGBM_LOSO/sub-XX/reference/, its 4 inner calibration subjects (the
+# reference of the detection-rate transform of the fold model). The final stage trains the
+# deployment model on the 21 deployment training subjects and classifies the 4 deployment
+# calibration subjects into loso/LGBM_LOSO/final/reference/. The fold file is the partition of the
+# CNN run CNN_LOSO, so the two detectors are trained and calibrated on the same subjects.
+
+paths:
+  # Root of the annotated BIDS dataset (training and classification)
+  bids_root: data/input/ieeg_ieds_bids_BIPOLAR
+  # Everything produced by the run (outputs, fold checkpoints, references, results, logs)
+  work_dir: data/running/lgbm_bench_inner
+
+loso:
+  # Every subject is held out once
+  subjects: null
+  # Scored mode for the held-out and the reference outputs; required by the calibration. Keep true
+  scored: true
+  # One variant, hence one process
+  n_workers: 1
+  # Folds with inner calibration subjects and the deployment split (exported from the CNN run)
+  folds: configs/folds_loso_inner4.json
+
+# One variant named by the prefix alone (empty grid)
+name_prefix: LGBM_LOSO
+
+# Pre-specified variant: the protocol of Falach et al. (negatives from annotated channels only),
+# trained on the folds of configs/folds_loso_inner4.json.
+base_params:
+  # Preprocessing of Falach et al. (2024), stated explicitly: resampling to 1 kHz (slower
+  # recordings are refused), band-pass 0.1-500 Hz (capped at 0.9 Nyquist, 450 Hz), 14 features
+  target_fs: 1000.0
+  band_low: 0.1
+  band_hi: 500.0
+  feat_list_key: lgbm_features_falach
+  prob_threshold: 0.8
+  negative_channels: annotated
+  neg_pos_ratio: 1.0
+  random_state: 30
+
+grid: {}

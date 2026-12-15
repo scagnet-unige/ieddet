@@ -1,0 +1,414 @@
+# Pretrained IED detector package, read by ieddet.pipelines.classify.load_pretrained
+detector: CNNResNetDetector
+threshold: 0.9379344582557679
+score_name: probability
+weights: model.pth
+params:
+  model_name: CNN
+  target_fs: 250.0
+  window_s: 0.5
+  nms_min_distance_s: 0.25
+  peak_search_s: 0.1
+  apply_notch: true
+  max_file_size_gb: 10.0
+  score_floor: 0.01
+  epoch_s: 0.25
+  context_s: 180.0
+  block_pad_s: 30.0
+  fmin: 1.0
+  fmax: 100.0
+  overlap: 0.6
+  batch_size: 64
+  epochs: 30
+  learning_rate: 0.001
+  loss_fn: bce
+  tf_mode: cwt
+  n_bins: 50
+  cwt_nv: 4
+  superlet_c1: 3
+  superlet_ord:
+  - 1
+  - 10
+  norm_mode: channel_minmax
+default_operating_point: channel_f1
+operating_points:
+  channel_f1:
+    view: channel
+    level: channel
+    rule: f1
+    metric: f1
+    constraint: .nan
+    limit: .nan
+    bound: upper
+    threshold: 0.9379344582557679
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.460093896713615
+    calibration_sensitivity: 0.4567433731430236
+    calibration_ppv: 0.4634939402896837
+    calibration_fp_per_min: 0.8593593888469608
+    calibration_fp_per_rec_min: 23.658612093265766
+    nested_f1: 0.4441967395847847
+    nested_sensitivity: 0.4643169239732013
+    nested_ppv: 0.42574786324786323
+    nested_fp_per_min: 1.0179739316919922
+    nested_fp_per_rec_min: 28.02535316833135
+    nested_epoch_kappa: 0.46634698287436366
+    z_threshold: -0.12
+  channel_ppv_sens40:
+    view: channel
+    level: channel
+    rule: ppv_sens40
+    metric: ppv
+    constraint: sensitivity
+    limit: 0.4
+    bound: lower
+    threshold: 0.9580727219581605
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.4560260586319218
+    calibration_sensitivity: 0.40780658316341395
+    calibration_ppv: 0.5171776874769117
+    calibration_fp_per_min: 0.6188334552192715
+    calibration_fp_per_rec_min: 17.036807716748406
+    nested_f1: 0.4538165490699166
+    nested_sensitivity: 0.41217593941159336
+    nested_ppv: 0.5048162682839814
+    nested_fp_per_min: 0.6571850312504582
+    nested_fp_per_rec_min: 18.09264660355531
+    nested_epoch_kappa: 0.47750439504295517
+    z_threshold: -0.02
+  channel_sens_fpch7:
+    view: channel
+    level: channel
+    rule: sens_fpch7
+    metric: sensitivity
+    constraint: fp_per_min
+    limit: 7.0
+    bound: upper
+    threshold: 0.6757904291152955
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.24153431225651784
+    calibration_sensitivity: 0.7043402272065249
+    calibration_ppv: 0.1457592380493098
+    calibration_fp_per_min: 6.709631900468475
+    calibration_fp_per_rec_min: 184.71966499926677
+    nested_f1: 0.23330125120307987
+    nested_sensitivity: 0.7060879697057967
+    nested_ppv: 0.1397359774024327
+    nested_fp_per_min: 7.065686038437023
+    nested_fp_per_rec_min: 194.5220210841901
+    nested_epoch_kappa: 0.23771064580665355
+    z_threshold: -0.8
+  onset_k1_f1:
+    view: onset_k1
+    level: onset
+    min_channels: 1
+    merge_s: 0.1
+    rule: f1
+    metric: f1
+    constraint: .nan
+    limit: .nan
+    bound: upper
+    threshold: 0.9795334339141847
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.5235997482693517
+    calibration_sensitivity: 0.48826291079812206
+    calibration_ppv: 0.5644504748982361
+    calibration_fp_per_min: 4.184250403271797
+    calibration_fp_per_rec_min: 4.184250403271797
+    nested_f1: 0.5196752029981262
+    nested_sensitivity: 0.48826291079812206
+    nested_ppv: 0.5554072096128171
+    nested_fp_per_min: 4.340670979095042
+    nested_fp_per_rec_min: 4.340670979095042
+    nested_epoch_kappa: 0.5590218609200603
+    z_threshold: 0.18
+  onset_k1_ppv_sens40:
+    view: onset_k1
+    level: onset
+    min_channels: 1
+    merge_s: 0.1
+    rule: ppv_sens40
+    metric: ppv
+    constraint: sensitivity
+    limit: 0.4
+    bound: lower
+    threshold: 0.9881159067153932
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.5032444124008651
+    calibration_sensitivity: 0.4096244131455399
+    calibration_ppv: 0.6523364485981309
+    calibration_fp_per_min: 2.4245189252602937
+    calibration_fp_per_rec_min: 2.4245189252602937
+    nested_f1: 0.4960573476702509
+    nested_sensitivity: 0.4061032863849765
+    nested_ppv: 0.6372007366482505
+    nested_fp_per_min: 2.5679044530982678
+    nested_fp_per_rec_min: 2.5679044530982678
+    nested_epoch_kappa: 0.5388168354248198
+    z_threshold: 0.34
+  onset_k1_sens_fp10:
+    view: onset_k1
+    level: onset
+    min_channels: 1
+    merge_s: 0.1
+    rule: sens_fp10
+    metric: sensitivity
+    constraint: fp_per_min
+    limit: 10.0
+    bound: upper
+    threshold: 0.9464735984802247
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.4901593252108716
+    calibration_sensitivity: 0.613849765258216
+    calibration_ppv: 0.4079563182527301
+    calibration_fp_per_min: 9.89360142082023
+    calibration_fp_per_rec_min: 9.89360142082023
+    nested_f1: 0.4797768479776848
+    nested_sensitivity: 0.6056338028169014
+    nested_ppv: 0.3972286374133949
+    nested_fp_per_min: 10.20644257246672
+    nested_fp_per_rec_min: 10.20644257246672
+    nested_epoch_kappa: 0.5244875487548952
+    z_threshold: -0.08
+  onset_k2_f1:
+    view: onset_k2
+    level: onset
+    min_channels: 2
+    merge_s: 0.1
+    rule: f1
+    metric: f1
+    constraint: .nan
+    limit: .nan
+    bound: upper
+    threshold: 0.9303784966468812
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.512853470437018
+    calibration_sensitivity: 0.46830985915492956
+    calibration_ppv: 0.5667613636363636
+    calibration_fp_per_min: 3.9756896355074707
+    calibration_fp_per_rec_min: 3.9756896355074707
+    nested_f1: 0.5006353240152478
+    nested_sensitivity: 0.4624413145539906
+    nested_ppv: 0.5457063711911357
+    nested_fp_per_min: 4.27549573916869
+    nested_fp_per_rec_min: 4.27549573916869
+    nested_epoch_kappa: 0.5362315996738046
+    z_threshold: -0.16
+  onset_k2_ppv_sens40:
+    view: onset_k2
+    level: onset
+    min_channels: 2
+    merge_s: 0.1
+    rule: ppv_sens40
+    metric: ppv
+    constraint: sensitivity
+    limit: 0.4
+    bound: lower
+    threshold: 0.96101051568985
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.5010956902848794
+    calibration_sensitivity: 0.4025821596244131
+    calibration_ppv: 0.6634429400386848
+    calibration_fp_per_min: 2.268098349437049
+    calibration_fp_per_rec_min: 2.268098349437049
+    nested_f1: 0.49607982893799
+    nested_sensitivity: 0.4084507042253521
+    nested_ppv: 0.631578947368421
+    nested_fp_per_min: 2.64611474100989
+    nested_fp_per_rec_min: 2.64611474100989
+    nested_epoch_kappa: 0.5312315299590146
+    z_threshold: 0.0
+  onset_k2_sens_fp10:
+    view: onset_k2
+    level: onset
+    min_channels: 2
+    merge_s: 0.1
+    rule: sens_fp10
+    metric: sensitivity
+    constraint: fp_per_min
+    limit: 10.0
+    bound: upper
+    threshold: 0.8549929857254029
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.4642857142857143
+    calibration_sensitivity: 0.5645539906103286
+    calibration_ppv: 0.3942622950819672
+    calibration_fp_per_min: 9.632900461114822
+    calibration_fp_per_rec_min: 9.632900461114822
+    nested_f1: 0.4441340782122905
+    nested_sensitivity: 0.5598591549295775
+    nested_ppv: 0.3680555555555556
+    nested_fp_per_min: 10.675704299936454
+    nested_fp_per_rec_min: 10.675704299936454
+    nested_epoch_kappa: 0.47780747872242135
+    z_threshold: -0.4
+  onset_k3_f1:
+    view: onset_k3
+    level: onset
+    min_channels: 3
+    merge_s: 0.1
+    rule: f1
+    metric: f1
+    constraint: .nan
+    limit: .nan
+    bound: upper
+    threshold: 0.8549929857254029
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.45006485084306097
+    calibration_sensitivity: 0.4072769953051643
+    calibration_ppv: 0.5028985507246376
+    calibration_fp_per_min: 4.471021458947746
+    calibration_fp_per_rec_min: 4.471021458947746
+    nested_f1: 0.4355444305381727
+    nested_sensitivity: 0.4084507042253521
+    nested_ppv: 0.46648793565683644
+    nested_fp_per_min: 5.187949098137618
+    nested_fp_per_rec_min: 5.187949098137618
+    nested_epoch_kappa: 0.4610560054801411
+    z_threshold: -0.4
+  onset_k3_ppv_sens40:
+    view: onset_k3
+    level: onset
+    min_channels: 3
+    merge_s: 0.1
+    rule: ppv_sens40
+    metric: ppv
+    constraint: sensitivity
+    limit: 0.4
+    bound: lower
+    threshold: 0.8549929857254029
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.45006485084306097
+    calibration_sensitivity: 0.4072769953051643
+    calibration_ppv: 0.5028985507246376
+    calibration_fp_per_min: 4.471021458947746
+    calibration_fp_per_rec_min: 4.471021458947746
+    nested_f1: 0.4443029917250159
+    nested_sensitivity: 0.4096244131455399
+    nested_ppv: 0.4853963838664812
+    nested_fp_per_min: 4.822967754550047
+    nested_fp_per_rec_min: 4.822967754550047
+    nested_epoch_kappa: 0.47525230910913097
+    z_threshold: -0.4
+  onset_k3_sens_fp10:
+    view: onset_k3
+    level: onset
+    min_channels: 3
+    merge_s: 0.1
+    rule: sens_fp10
+    metric: sensitivity
+    constraint: fp_per_min
+    limit: 10.0
+    bound: upper
+    threshold: 0.7635314464569093
+    at_top: false
+    at_floor: false
+    feasible: true
+    calibration_f1: 0.4110127826941986
+    calibration_sensitivity: 0.49061032863849763
+    calibration_ppv: 0.3536379018612521
+    calibration_fp_per_min: 9.958776660746581
+    calibration_fp_per_rec_min: 9.958776660746581
+    nested_f1: 0.3905660377358491
+    nested_sensitivity: 0.4859154929577465
+    nested_ppv: 0.3264984227129338
+    nested_fp_per_min: 11.131930979420918
+    nested_fp_per_rec_min: 11.131930979420918
+    nested_epoch_kappa: 0.41036019849215216
+    z_threshold: -0.62
+training:
+  subjects:
+  - sub-01
+  - sub-03
+  - sub-04
+  - sub-05
+  - sub-06
+  - sub-07
+  - sub-08
+  - sub-09
+  - sub-10
+  - sub-11
+  - sub-14
+  - sub-15
+  - sub-16
+  - sub-17
+  - sub-18
+  - sub-19
+  - sub-20
+  - sub-21
+  - sub-22
+  - sub-23
+  - sub-24
+  calibration_subjects:
+  - sub-02
+  - sub-12
+  - sub-13
+  - sub-25
+  dataset: data/input/ieeg_ieds_bids_BIPOLAR
+  bench_unit: 1-100Hz/cwt_nv4/channel_minmax/bce
+  best_epoch: 8
+  epochs_rule: early stopping on the validation PR-AUC
+  seed: 42
+  deterministic: true
+  n_train_windows: 5928
+  device: cuda
+  note: 'cnn_bench final stage of CNN_LOSO (mode inner_val): trained on the training
+    subjects, early stopping and calibration on the inner validation subjects'
+selection:
+  source: evaluation/01_detectors.ipynb
+  selection_file: data/output/evaluation/selection.json
+  evaluated_run: data/output/detections/CNN_LOSO_z
+  date: '2026-10-29'
+  rule: global threshold of every view and rule selected on the calibration subjects
+    of each model (maximal pooled metric under the rule's constraint, ties to the
+    highest threshold)
+  calibration_subjects: 25
+  detector_rule: 'CNN validation (09_cnn_validation.ipynb, deterministic training):
+    lowest number of CWT rows whose paired per-subject event AP and F1 with one threshold
+    per fold stay with the 206-row unit (rows sweep), then the 0.5 s window (no longer
+    window better, sampling x window session) and the complete 1-100 Hz band at 250
+    Hz (equal paired performance to 1-60 Hz at 150 Hz); validated leave-one-subject-out
+    (4 inner validation subjects per fold), scores on the detection-rate scale of
+    each fold model'
+calibration:
+  method: detection_rate
+  evaluated_run: data/output/detections/CNN_LOSO_z
+  source_run: data/output/detections/CNN_LOSO
+  z0: -2.0815748460966823
+  deployment_model: <cnn_loso>/runs/1-100Hz/cwt_nv4/channel_minmax/bce/final
+  calibration_subjects:
+  - sub-02
+  - sub-12
+  - sub-13
+  - sub-25
+  transform:
+    n_candidates: 41757
+    channel_minutes: 283.91541666666666
+    floor: 0.01
+    floor_z: -2.1675403141096705
+    ceiling_z: 2.4531889754475875
+  scores_file: calibration_scores.npy
+  threshold_rule: probability threshold = smallest probability of the deployment model
+    whose calibrated score max(z(p), z0) reaches z_threshold (ieddet.evaluation.calibration.score_threshold)

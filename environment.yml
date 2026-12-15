@@ -1,0 +1,33 @@
+# Environment of the thesis results: exact versions, CPU build of PyTorch.
+#
+#   conda env create -f environment.yml
+#   conda activate ieddet
+#   pip install -e ".[dev]"
+#
+# Python 3.12 is also the version the CNN was trained with on a GPU server.
+name: ieddet
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - git
+  - pip:
+      - numpy==2.4.6
+      - scipy==1.18.0
+      - pandas==3.0.3
+      - pyarrow==25.0.1
+      - PyYAML==6.0.3
+      - psutil==7.2.2
+      - mne==1.12.1
+      - edfio==0.4.13
+      - lightgbm==4.6.0
+      - scikit-learn==1.9.0
+      - antropy==0.2.2
+      - numba==0.65.1
+      - PyWavelets==1.9.0
+      - torch==2.14.0
+      - torchvision==0.29.0
+      - ssqueezepy==0.6.6
+      - matplotlib==3.11.0
+      - pytest==9.1.1

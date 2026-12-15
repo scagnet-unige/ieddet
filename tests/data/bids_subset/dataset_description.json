@@ -1,0 +1,11 @@
+{
+    "Name": "iEEG IEDs Bipolar BIDS Dataset",
+    "BIDSVersion": "1.8.0",
+    "DatasetType": "derivative",
+    "GeneratedBy": [
+        {
+            "Name": "Bipolar Extraction Pipeline",
+            "Description": "Extracts pre-computed bipolar channels and converts events from BIDS EDFs."
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+band,tf_mode,recording,subject,n_positive,n_negative,n_annotated_channels,annotated_channels_missing
+1-100Hz,cwt,sub-03_task-sleep_desc-bipolar,sub-03,27,27,3,
+1-100Hz,cwt,sub-04_task-sleep_desc-bipolar,sub-04,20,20,4,
+1-100Hz,cwt,sub-09_task-sleep_desc-bipolar,sub-09,65,65,7,
+1-100Hz,cwt,sub-23_task-sleep_desc-bipolar,sub-23,140,140,3,

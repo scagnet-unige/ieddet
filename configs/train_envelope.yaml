@@ -1,0 +1,17 @@
+# Scored Envelope run of the annotated dataset (run Envelope behind pretrained/envelope):
+#   ieddet-train envelope --config configs/train_envelope.yaml
+# Envelope is unsupervised: the run writes the envelope ratio of every candidate peak down to
+# score_floor, so the events of every threshold >= score_floor are rebuilt from its outputs and
+# ieddet-select chooses the thresholds; every subject is out of sample. Complete outputs are kept.
+# Relative paths are resolved against the working directory (repository root).
+
+# Annotated BIDS dataset
+bids_root: data/input/ieeg_ieds_bids_BIPOLAR
+# Root receiving derivatives/<model_name>/ and detections/<model_name>/
+output_root: data/output
+# EnvelopeDetector constructor arguments; the others keep their defaults
+params:
+  model_name: Envelope
+  apply_notch: true
+  notch_hz: 50.0
+  score_floor: 2.0

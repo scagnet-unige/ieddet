@@ -1,0 +1,22 @@
+# The annotated dataset, the unpacked detector outputs (scripts/fetch_assets.py) and work folders;
+# only the README is tracked
+data/*
+!data/README.md
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors and operating system
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# CNN weights: a release asset (scripts/fetch_assets.py), checked against pretrained/MANIFEST.json
+pretrained/cnn/model.pth

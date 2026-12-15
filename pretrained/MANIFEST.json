@@ -1,0 +1,47 @@
+{
+    "schema_version": 1,
+    "created": "2026-10-29T18:49:41",
+    "note": "frozen packages of the thesis (models-v1)",
+    "code": {
+        "commit": "e030ee70c41e90e8e2d19b2ae22be4588e59bc32",
+        "uncommitted": []
+    },
+    "sources": {
+        "selection": {
+            "path": "data/output/evaluation/selection.json",
+            "sha256": "4f375ae8acf90fbed173af68bb3be7fe00d410dcfadacf414962f93799cec8f5"
+        },
+        "ensemble_operating": {
+            "path": "data/output/evaluation/ensemble/operating.csv",
+            "sha256": "200ed432755a2b4e3bde802bf50a241fdcf13170173a3ee948527317d12016fc"
+        }
+    },
+    "packages": {
+        "envelope": {
+            "model.yaml": "1922962390f4de3c0c257a2668adb9655166323b15ba987a8abaf88d4c4159cd"
+        },
+        "lgbm": {
+            "calibration_scores.npy": "471f0d6b11abe49ea5d81268ea571755cab0577f09aa1bb13244f72091d48f56",
+            "lgbm_booster.txt": "2a2566ea9116ae10057c01d444aca4c28f6a012530e3ed6d1fdad70d42daf52a",
+            "model.yaml": "991e0e0620863b3d4c1a74eef9dbf6854f44b801bcbc34ef00863cc4d8578308"
+        },
+        "lgbm_500": {
+            "calibration_scores.npy": "992bea2065b83b989f3fe6d6a7e9a21352b0809397aae7194b33ddf5d051cc1c",
+            "lgbm_booster.txt": "5770e9652ae14afd95a82ab109c0468da88266dd0519bc3fe3997e134c93b0a4",
+            "model.yaml": "667b6eb7291b82123e8ba4e4540d19da3168be8bf525322a7cf4533f0185281e"
+        },
+        "cnn": {
+            "calibration_scores.npy": "5936f574896a126289f8c1609ba822151ce39972a5787f13eab05c7dee0fb2b7",
+            "model.pth": "d0e785541b9dc03547a73e39c558bc533690c189270404bdb586c063210bac15",
+            "model.yaml": "668048244b43f5ef86a019f41c6b59127d37791575c3c5967916f1454f8beff3"
+        },
+        "ensemble": {
+            "ensemble.yaml": "94eb6b90ad102a8d5a61e9ce51021851de055f2f1dfb2265d4c63fdff395d138",
+            "transforms.npz": "50e0409d16e5745744957b7ac50a5240265897ce8441120d43de35256edd9039"
+        },
+        "ensemble_500": {
+            "ensemble.yaml": "3a3bbdf33df1fc8df42d5d00638b422bdc9793d39f2ce7551cb315cc1a67ac30",
+            "transforms.npz": "8fa758d648110e526456997432f23b17a51fa86bba0bed4af6909e9a0e2b4756"
+        }
+    }
+}

@@ -1,0 +1,33 @@
+2026-10-07 17:04:33 INFO Grid: 1 units x 2 folds; test subjects ['sub-04']
+2026-10-07 17:04:33 INFO Stage 'cache' started
+2026-10-07 17:04:33 INFO Cache stage 1-100Hz/cwt: 4 recordings -> data\running\cnn_bench_smoke\cache\1-100Hz\cwt
+2026-10-07 17:04:43 INFO Cached sub-03_task-sleep_desc-bipolar [1-100Hz/cwt]: 4 ch, 206 freqs, 181 s in 9.5 s
+2026-10-07 17:04:51 INFO Cached sub-04_task-sleep_desc-bipolar [1-100Hz/cwt]: 4 ch, 206 freqs, 181 s in 8.4 s
+2026-10-07 17:05:06 INFO Cached sub-09_task-sleep_desc-bipolar [1-100Hz/cwt]: 7 ch, 206 freqs, 180 s in 14.6 s
+2026-10-07 17:05:13 INFO Cached sub-23_task-sleep_desc-bipolar [1-100Hz/cwt]: 4 ch, 206 freqs, 121 s in 7.5 s
+2026-10-07 17:05:13 INFO Windows sub-03_task-sleep_desc-bipolar: 27 positive, 27 negative
+2026-10-07 17:05:13 INFO Windows sub-04_task-sleep_desc-bipolar: 20 positive, 20 negative
+2026-10-07 17:05:13 INFO Windows sub-09_task-sleep_desc-bipolar: 65 positive, 65 negative
+2026-10-07 17:05:14 INFO Windows sub-23_task-sleep_desc-bipolar: 140 positive, 140 negative
+2026-10-07 17:05:14 INFO Window set 1-100Hz/cwt: 252 positive, 252 negative, shape [206, 174]
+2026-10-07 17:05:14 INFO Stage 'cache' finished
+2026-10-07 17:05:14 INFO Stage 'train' started
+2026-10-07 17:05:14 INFO Train stage on cpu: 1 units x 2 folds
+2026-10-07 17:05:46 INFO 1-100Hz/cwt/subject_zscore/bce fold 1 epoch 1: train_loss 0.7194 val_loss 1.4077 val_pr_auc 0.4934 (31.2 s)
+2026-10-07 17:06:17 INFO 1-100Hz/cwt/subject_zscore/bce fold 1 epoch 2: train_loss 0.4062 val_loss 2.5006 val_pr_auc 0.8027 (31.3 s)
+2026-10-07 17:06:43 INFO 1-100Hz/cwt/subject_zscore/bce fold 2 epoch 1: train_loss 1.2242 val_loss 0.2810 val_pr_auc 0.9459 (25.5 s)
+2026-10-07 17:07:09 INFO 1-100Hz/cwt/subject_zscore/bce fold 2 epoch 2: train_loss 0.2555 val_loss 2.8839 val_pr_auc 0.8368 (25.8 s)
+2026-10-07 17:07:09 INFO Stage 'train' finished
+2026-10-07 17:07:09 INFO Stage 'predict' started
+2026-10-07 17:07:09 INFO Predict stage on cpu
+2026-10-07 17:12:28 INFO 1-100Hz/cwt/subject_zscore/bce fold 1: val_probs.parquet 7980 windows (2 recordings), test_probs.parquet 2912 windows (1 recordings)
+2026-10-07 17:14:47 INFO 1-100Hz/cwt/subject_zscore/bce fold 2: val_probs.parquet 1944 windows (1 recordings), test_probs.parquet 2912 windows (1 recordings)
+2026-10-07 17:14:47 INFO Stage 'predict' finished
+2026-10-07 17:14:47 INFO Stage 'report' started
+2026-10-07 17:14:47 INFO val_probs.parquet: 9924 rows from 2 folds
+2026-10-07 17:14:48 INFO test_probs.parquet: 5824 rows from 2 folds
+2026-10-07 17:14:48 INFO Summary (sorted by cv_pr_auc_mean):
+   band tf_mode      norm_mode loss  n_folds  cv_pr_auc_mean  cv_pr_auc_std  cv_roc_auc_mean  mean_best_epoch
+1-100Hz     cwt subject_zscore  bce        2          0.8743         0.1013           0.8965           1.5000
+2026-10-07 17:14:48 INFO Stage 'report' finished
+2026-10-07 17:14:48 INFO Model summary written to data\running\cnn_bench_smoke\results\model_summary.json

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "ieddet: detection of interictal epileptiform discharges in intracranial EEG"
+version: 1.0.0
+authors:
+  - family-names: Scagnet
+    given-names: Martino
+    affiliation: University of Genoa
+repository-code: "https://github.com/scagnet-unige/ieddet"
+license: MIT
+keywords:
+  - interictal epileptiform discharges
+  - intracranial EEG
+  - automated detection
+  - sleep stages
+preferred-citation:
+  type: thesis
+  thesis-type: "Master's thesis"
+  title: "Automated detection of interictal epileptiform discharges (IED) in iEEG: A comparative evaluation and the influence of vigilance states"
+  authors:
+    - family-names: Scagnet
+      given-names: Martino
+  institution:
+    name: University of Genoa
+  year: 2026
+  month: 12
+  url: "https://github.com/scagnet-unige/ieddet"
+  notes: "Master's thesis in Bioengineering. Advisor: Prof. Gabriele Arnulfo; co-advisors: Dr. Gaia Patrone, Dr. Giuseppe De Venuto."

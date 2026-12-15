@@ -1,0 +1,2 @@
+band,tf_mode,norm_mode,loss,n_folds,cv_pr_auc_mean,cv_pr_auc_std,cv_roc_auc_mean,cv_roc_auc_std,mean_best_epoch,mean_epoch_time_s
+1-100Hz,cwt,subject_zscore,bce,2,0.8743259841457198,0.10127054813412793,0.8964896223139539,0.07199526043901562,1.5,28.471296787261963
